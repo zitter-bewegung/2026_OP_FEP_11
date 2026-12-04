@@ -1,0 +1,97 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+bool isSimple(int value){
+    if(value <= 1){
+        return false;
+    }
+
+    for(int i = 2; i <= value / 2; i++){
+        if(value % i == 0){
+            return false;
+        }
+    }
+    return true;
+}
+
+int main() {
+    int value = 0;
+
+    printf("Enter your value: ");
+    scanf("%d", &value);
+
+    bool result = isSimple(value);
+
+    printf("Your value %s", result ? "is Simple" : "isn't Simple");
+
+    return 0;
+}
+............................................................................
+
+
+#include <stdio.h>
+
+int sum(int num){
+    int result;
+
+    if(num > 100){
+        return 0;
+    }
+
+    result = num + sum(num + 1);
+    return result;
+}
+
+int main() {
+    int num = 0;
+
+    printf("Enter your list num: ");
+    scanf("%d", &num);
+
+    int result = sum(num);
+
+    printf("Your value - %d", result);
+
+    return 0;
+}
+
+..................................................................
+
+
+
+#include <stdio.h>
+
+double N = 9;
+double A = 17;
+
+double f(double x)
+{
+    return N * x + A;
+}
+
+int main(void)
+{
+    double a = -100.0;
+    double b = 100.0;
+    double epsilon = 0.001;
+
+    if (f(a) * f(b) > 0) {
+        printf("No root in [-100, 100].\n");
+        return 1;
+    }
+
+    while (b - a >= epsilon) {
+        double c = (a + b) / 2.0;
+
+        if (f(a) * f(c) <= 0) {
+            b = c;
+        } else {
+            a = c;
+        }
+    }
+
+    double c = (a + b) / 2.0;
+    printf("The root of %g * x + %g = 0 is %.3f\n", N, A, c);
+
+    return 0;
+}
