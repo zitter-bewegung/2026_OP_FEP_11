@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+int main(void) {
+    FILE *fp;
+    char s[100];
+    int i;
+
+    fp = fopen("mfile.txt", "w");
+    if (fp == NULL) {
+        puts("Cannot open file.");
+        return 1;
+    }
+    for (i = 0; i < 10; i++) {
+        printf("Line %d: ", i + 1);
+        fgets(s, 100, stdin);
+        fputs(s, fp);
+    }
+    fclose(fp);
+
+    printf("\nmfile.txt:\n");
+    fp = fopen("mfile.txt", "r");
+    while (fgets(s, 100, fp) != NULL)
+        printf("%s", s);
+    fclose(fp);
+    return 0;
+}
+
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    FILE *fp;
+    char s[50][100];
+    int n = 0, i, j, len, total = 0;
+
+    fp = fopen("mfile.txt", "r");
+    if (fp == NULL) {
+        puts("Cannot open file.");
+        return 1;
+    }
+    while (fgets(s[n], 100, fp) != NULL) {
+        len = strlen(s[n]);
+        if (s[n][len - 1] == '\n')
+            s[n][len - 1] = 0;
+        printf("%s\n", s[n]);
+        total = total + strlen(s[n]);
+        n++;
+    }
+    fclose(fp);
+
+    printf("Lines: %d\n", n);
+    printf("Average chars per line: %.2f\n", (float)total / n);
+
+    fp = fopen("xfile.txt", "w");
+    for (i = n - 1; i >= 0; i--) {
+        for (j = strlen(s[i]) - 1; j >= 0; j--)
+            fputc(s[i][j], fp);
+        fputc('\n', fp);
+    }
+    fclose(fp);
+    return 0;
+}
+
+
+
+
+#include <stdio.h>
+
+int main(void) {
+    FILE *in, *out;
+    char from[100], to[100], buf[1024];
+    size_t k;
+
+    printf("Copy from: ");
+    scanf("%s", from);
+    printf("Copy to: ");
+    scanf("%s", to);
+
+    in = fopen(from, "rb");
+    out = fopen(to, "wb");
+    if (in == NULL || out == NULL) {
+        puts("Cannot open file.");
+        return 1;
+    }
+    while ((k = fread(buf, 1, sizeof(buf), in)) > 0)
+        fwrite(buf, 1, k, out);
+
+    fclose(in);
+    fclose(out);
+    puts("Done.");
+    return 0;
+}
