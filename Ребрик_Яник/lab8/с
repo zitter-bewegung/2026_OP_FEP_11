@@ -1,0 +1,128 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define SIZE 10
+
+int *fillArray(int numbers[])
+{
+    for (int i = 0; i < SIZE; i++) {
+        numbers[i] = rand() % 100;
+    }
+
+    return numbers;
+}
+
+void showArray(const int numbers[])
+{
+    for (int i = 0; i < SIZE; i++) {
+        printf("numbers[%d] = %d\n", i, numbers[i]);
+    }
+}
+
+int main(void)
+{
+    int numbers[SIZE];
+
+    srand((unsigned int)time(NULL));
+
+    int *filledArray = fillArray(numbers);
+    showArray(filledArray);
+
+    return 0;
+}
+
+......................................................
+
+
+
+#include <stdio.h>
+
+#define SIZE 10
+#define SIDE 12
+
+int *arrayAddress(int mas[], int index)
+{
+    return &mas[index];
+}
+
+int *matrixAddress(int matrix[][SIDE], int row, int col)
+{
+    if (row < 0 || row >= SIDE || col < 0 || col >= SIDE) {
+        return NULL;
+    }
+
+    return &matrix[row][col];
+}
+
+int main(void)
+{
+    int mas[SIZE];
+    int matrix[SIDE][SIDE];
+
+    int *first = arrayAddress(mas, 5);
+    printf("Array address: %p\n", (void *)first);
+
+    int *second = matrixAddress(matrix, 5, 7);
+    if (second != NULL) {
+        printf("Matrix address: %p\n", (void *)second);
+    } else {
+        printf("Matrix element not found.\n");
+    }
+
+    return 0;
+}
+
+
+
+..............................................................................
+
+
+
+
+
+#define SIZE 20
+
+int randomValue(void)
+{
+    return rand() % 100;
+}
+
+void setArray(int mas[])
+{
+    for (int i = 0; i < SIZE; i++) {
+        mas[i] = randomValue();
+    }
+}
+
+void searchElement(const int mas[], int *sum, int *min, int *max)
+{
+    *min = mas[0];
+    *max = mas[0];
+
+    for (int i = 1; i < SIZE; i++) {
+        if (mas[i] < *min) {
+            *min = mas[i];
+        }
+
+        if (mas[i] > *max) {
+            *max = mas[i];
+        }
+    }
+
+    *sum = *min + *max;
+}
+
+int main(void)
+{
+    int mas[SIZE];
+    int sum, min, max;
+
+    srand((unsigned int)time(NULL));
+    setArray(mas);
+    searchElement(mas, &sum, &min, &max);
+
+    printf("Min: %d, Max: %d, Sum: %d\n", min, max, sum);
+
+    return 0;
+}
