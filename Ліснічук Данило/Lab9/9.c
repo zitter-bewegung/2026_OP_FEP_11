@@ -52,7 +52,7 @@ int main(void)
 // Номер-[пробіл]-Ім’я-[пробіл]-Прізвище.
 #define N 10
 
-int main(void)І
+int main(void)
 {
     int num[N];
     char surname[N][100];
