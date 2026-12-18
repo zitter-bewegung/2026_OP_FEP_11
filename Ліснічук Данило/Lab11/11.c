@@ -3,7 +3,6 @@
 //1. Написати програму з використанням структур, яка дозволяє ввести з консолі дані
 // про 7+ гравців Вашої улюбленої спортивної команди (Прізвище | Ім’я | Зріст | Маса | Вік | Колір волосся | тощо) 
 // та вивести список команди в порядку зменшення віку спортсменів.
-
 struct Person {
     char surname[100];
     char Name[100];
@@ -35,6 +34,17 @@ int main(void) {
         
         printf("Hair color: ");
         scanf("%s", players[i].hairColor);
+    }
+
+    struct Person temp;
+    for (int i = 0; i < ((sizeof(players) / sizeof(players[0])) - 1); i++) {
+        for (int j = 0; j < ((sizeof(players) / sizeof(players[0])) - i - 1); j++) {
+            if (players[j].age < players[j + 1].age) {
+                temp = players[j];
+                players[j] = players[j + 1];
+                players[j + 1] = temp;
+            }
+        }
     }
 
     printf("\nPlayers List:\n");
