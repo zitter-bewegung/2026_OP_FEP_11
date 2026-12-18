@@ -1,0 +1,125 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp = fopen("mfile.txt", "w");
+    char line[256];
+
+    if (fp == NULL) {
+        puts("Cannot open file.");
+        return 1;
+    }
+
+    for (int i = 0; i < 10; i++) {
+        fgets(line, sizeof(line), stdin);
+        fputs(line, fp);
+    }
+
+    fclose(fp);
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp = fopen("mfile.txt", "w");
+    char lines[100][256];
+    int count = 0, total = 0;
+
+    if (fp == NULL) {
+        puts("Cannot open file.");
+        return 1;
+    }
+
+    printf("Введіть 10 рядків:\n");
+    for (int i = 0; i < 10; i++) {
+        fgets(lines[i], 256, stdin);
+        fputs(lines[i], fp);
+    }
+    fclose(fp);
+
+    printf("\n--- Вміст mfile.txt ---\n");
+    for (int i = 0; i < 10; i++) {
+        printf("%s", lines[i]);
+        total += strlen(lines[i]);
+        count++;
+    }
+
+    printf("\nКількість рядків: %d\n", count);
+    printf("Середня кількість символів: %.2f\n", (float)total / count);
+
+    fp = fopen("xfile.txt", "w");
+    for (int i = count - 1; i >= 0; i--) {
+        int len = strlen(lines[i]);
+        for (int j = len - 1; j >= 0; j--) {
+            fputc(lines[i][j], fp);
+        }
+    }
+    fclose(fp);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+void copyFile(const char *srcName, const char *dstName) {
+    FILE *src = fopen(srcName, "rb");
+    if (src == NULL) {
+        perror("Помилка відкриття вхідного файлу");
+        exit(EXIT_FAILURE);
+    }
+
+    FILE *dst = fopen(dstName, "wb");
+    if (dst == NULL) {
+        perror("Помилка створення вихідного файлу");
+        fclose(src);
+        exit(EXIT_FAILURE);
+    }
+
+    char buf[2048];
+    size_t readBytes;
+
+    while ((readBytes = fread(buf, sizeof(char), sizeof(buf), src)) > 0) {
+        fwrite(buf, sizeof(char), readBytes, dst);
+    }
+
+    fclose(src);
+    fclose(dst);
+    printf("Копіювання успішно завершено.\n");
+}
+
+int main() {
+    char srcName[256];
+    char dstName[256];
+
+    printf("Введіть ім'я вхідного файлу (.pdf або .jpg): ");
+    scanf("%s", srcName);
+
+    printf("Введіть ім'я вихідного файлу: ");
+    scanf("%s", dstName);
+
+    copyFile(srcName, dstName);
+
+    return 0;
+}

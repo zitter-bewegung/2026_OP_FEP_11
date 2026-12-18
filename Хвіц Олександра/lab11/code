@@ -1,0 +1,117 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Player {
+    char surname[30];
+    char name[30];
+    int height;
+    int weight;
+    int age;
+    char hair[20];
+};
+
+int main() {
+    struct Player team[7];
+    int i, j;
+    struct Player temp;
+
+    // Введення даних
+    for (i = 0; i < 7; i++) {
+        printf("Гравець %d:\n", i + 1);
+        printf("Прізвище: "); scanf("%s", team[i].surname);
+        printf("Ім'я: "); scanf("%s", team[i].name);
+        printf("Зріст (см): "); scanf("%d", &team[i].height);
+        printf("Маса (кг): "); scanf("%d", &team[i].weight);
+        printf("Вік: "); scanf("%d", &team[i].age);
+        printf("Колір волосся: "); scanf("%s", team[i].hair);
+        printf("\n");
+    }
+
+    // Сортування за віком (спадання)
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 6 - i; j++) {
+            if (team[j].age < team[j + 1].age) {
+                temp = team[j];
+                team[j] = team[j + 1];
+                team[j + 1] = temp;
+            }
+        }
+    }
+
+    // Виведення таблиці
+    printf("\n%-12s %-10s %-6s %-6s %-4s %-10s\n", "Прізвище", "Ім'я", "Зріст", "Маса", "Вік", "Волосся");
+    printf("---------------------------------------------------------------\n");
+    for (i = 0; i < 7; i++) {
+        printf("%-12s %-10s %-6d %-6d %-4d %-10s\n",
+               team[i].surname, team[i].name, team[i].height,
+               team[i].weight, team[i].age, team[i].hair);
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+#include <stdio.h>
+
+struct Laptop {
+    char brand[20];
+    float screen;
+    char cpu[20];
+    int ram;
+    int disk;
+    int battery;
+    int price;
+};
+
+int main() {
+    struct Laptop lap[7] = {
+        {"Lenovo", 15.6, "Intel i5", 8, 512, 5000, 22000},
+        {"Asus", 14.0, "Intel i7", 16, 1024, 6000, 35000},
+        {"Acer", 15.6, "AMD Ryzen 5", 8, 256, 4500, 18000},
+        {"HP", 13.3, "Intel i3", 4, 256, 4000, 15000},
+        {"Dell", 15.6, "Intel i7", 16, 512, 7000, 42000},
+        {"Apple", 13.3, "M1", 8, 256, 8000, 48000},
+        {"MSI", 17.3, "Intel i9", 32, 2048, 5500, 65000}
+    };
+    int i, choice;
+
+    printf("№  %-8s %-6s %-14s %-4s %-6s %-8s %-7s\n",
+           "Бренд", "Екран", "Процесор", "RAM", "Диск", "Батарея", "Ціна");
+    printf("--------------------------------------------------------------\n");
+    for (i = 0; i < 7; i++) {
+        printf("%d. %-8s %-6.1f %-14s %-4d %-6d %-8d %-7d\n",
+               i + 1, lap[i].brand, lap[i].screen, lap[i].cpu,
+               lap[i].ram, lap[i].disk, lap[i].battery, lap[i].price);
+    }
+
+    printf("\nОберіть ноутбук (1-7): ");
+    scanf("%d", &choice);
+
+    if (choice >= 1 && choice <= 7) {
+        struct Laptop l = lap[choice - 1];
+        printf("\n--- Параметри ноутбука ---\n");
+        printf("Виробник:       %s\n", l.brand);
+        printf("Дисплей:        %.1f\"\n", l.screen);
+        printf("Процесор:       %s\n", l.cpu);
+        printf("RAM:            %d ГБ\n", l.ram);
+        printf("Диск:           %d ГБ\n", l.disk);
+        printf("Батарея:        %d мАг\n", l.battery);
+        printf("Ціна:           %d грн\n", l.price);
+    } else {
+        printf("Невірний вибір!\n");
+    }
+
+    return 0;
+}
+
+
+
