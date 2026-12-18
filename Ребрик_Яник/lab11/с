@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+#define N 7
+
+struct Player {
+    char surname[30];
+    char name[30];
+    int age;
+};
+
+int main() {
+    struct Player team[N] = {
+        {"Shevchenko", "Andriy", 28},
+        {"Mudryk", "Mykhailo", 23},
+        {"Zinchenko", "Oleksandr", 27},
+        {"Dovbyk", "Artem", 26},
+        {"Sudakov", "Heorhiy", 22},
+        {"Lunin", "Andriy", 25},
+        {"Zabarnyi", "Illia", 21}
+    };
+
+    // Сортування бульбашкою за віком (від найстаршого до наймолодшого)
+    for (int i = 0; i < N - 1; i++) {
+        for (int j = 0; j < N - i - 1; j++) {
+            if (team[j].age < team[j + 1].age) {
+                struct Player temp = team[j];
+                team[j] = team[j + 1];
+                team[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Players sorted by age (descending):\n");
+    for (int i = 0; i < N; i++) {
+        printf("%d. %-15s %-12s — %d years\n",
+               i + 1, team[i].surname, team[i].name, team[i].age);
+    }
+
+    return 0;
+}
+
+
+
+#include <stdio.h>
+
+#define N 7
+
+struct Laptop {
+    char brand[20];
+    char model[25];
+    int ram;
+    float screen;
+    float price;
+};
+
+int main() {
+    struct Laptop laptops[N] = {
+        {"Apple", "MacBook Air M2", 16, 13.6f, 1199.0f},
+        {"Lenovo", "ThinkPad X1", 16, 14.0f, 1450.0f},
+        {"ASUS", "ROG Zephyrus", 32, 16.0f, 1899.0f},
+        {"Dell", "XPS 13", 16, 13.4f, 1299.0f},
+        {"HP", "Pavilion 15", 8, 15.6f, 699.0f},
+        {"Acer", "Nitro 5", 16, 15.6f, 899.0f},
+        {"MSI", "Prestige 14", 16, 14.0f, 1050.0f}
+    };
+
+    printf("+----+------------+------------------+--------+--------+----------+\n");
+    printf("| %-2s | %-10s | %-16s | %-6s | %-6s | %-8s |\n",
+           "No", "Brand", "Model", "RAM", "Screen", "Price");
+    printf("+----+------------+------------------+--------+--------+----------+\n");
+
+    for (int i = 0; i < N; i++) {
+        printf("| %-2d | %-10s | %-16s | %4dGB | %5.1f\" | $%-7.2f |\n",
+               i + 1, laptops[i].brand, laptops[i].model,
+               laptops[i].ram, laptops[i].screen, laptops[i].price);
+    }
+    printf("+----+------------+------------------+--------+--------+----------+\n");
+
+    int choice;
+    printf("\nEnter laptop number (1-%d): ", N);
+    scanf("%d", &choice);
+
+    if (choice >= 1 && choice <= N) {
+        struct Laptop *p = &laptops[choice - 1];
+        printf("Selected: %s %s | RAM: %d GB | Screen: %.1f\" | Price: $%.2f\n",
+               p->brand, p->model, p->ram, p->screen, p->price);
+    } else {
+        printf("Invalid number!\n");
+    }
+
+    return 0;
+}
+
+
+

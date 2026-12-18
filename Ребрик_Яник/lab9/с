@@ -1,0 +1,152 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char text[256];
+
+    printf("Enter a proverb: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
+
+    char *word = strtok(text, " ,.!?;:-");
+    while (word != NULL) {
+        int len = (int)strlen(word);
+        for (int j = len - 1; j >= 0; j--) {
+            printf("%c", word[j]);
+        }
+        printf(" ");
+        word = strtok(NULL, " ,.!?;:-");
+    }
+    printf("\n");
+
+    return 0;
+}
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define N 10
+
+int main() {
+    char name[N][30];
+    char surname[N][30];
+    int id[N];
+
+    printf("Enter %d students (Name Surname):\n", N);
+    for (int i = 0; i < N; i++) {
+        id[i] = i + 1;
+        printf("%d: ", id[i]);
+        scanf("%29s %29s", name[i], surname[i]);
+    }
+
+    // Підрахунок унікальних імен та сумарної довжини прізвищ
+    int unique_names = 0;
+    int total_len = 0;
+
+    for (int i = 0; i < N; i++) {
+        total_len += (int)strlen(surname[i]);
+        int is_duplicate = 0;
+        for (int j = 0; j < i; j++) {
+            if (strcmp(name[i], name[j]) == 0) {
+                is_duplicate = 1;
+                break;
+            }
+        }
+        if (!is_duplicate) {
+            unique_names++;
+        }
+    }
+
+    // Сортування за ім'ям, а при збігу — за прізвищем
+    for (int i = 0; i < N - 1; i++) {
+        for (int j = 0; j < N - i - 1; j++) {
+            int cmp = strcmp(name[j], name[j + 1]);
+            if (cmp > 0 || (cmp == 0 && strcmp(surname[j], surname[j + 1]) > 0)) {
+                char tmp_name[30], tmp_surname[30];
+                int tmp_id;
+
+                strcpy(tmp_name, name[j]);
+                strcpy(name[j], name[j + 1]);
+                strcpy(name[j + 1], tmp_name);
+
+                strcpy(tmp_surname, surname[j]);
+                strcpy(surname[j], surname[j + 1]);
+                strcpy(surname[j + 1], tmp_surname);
+
+                tmp_id = id[j];
+                id[j] = id[j + 1];
+                id[j + 1] = tmp_id;
+            }
+        }
+    }
+
+    printf("\nUnique names: %d\n", unique_names);
+    printf("Average surname length: %.2f\n", (double)total_len / N);
+    printf("\nSorted list:\n");
+    for (int i = 0; i < N; i++) {
+        printf("%2d. %-15s %-15s\n", id[i], name[i], surname[i]);
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int isValidEmail(const char *email) {
+    int len = (int)strlen(email);
+    if (len < 5) return 0;
+
+    int at_count = 0;
+    int at_pos = -1;
+
+    for (int i = 0; i < len; i++) {
+        unsigned char c = (unsigned char)email[i];
+        if (c == '@') {
+            at_count++;
+            at_pos = i;
+        } else if (!isalnum(c) && c != '.' && c != '_' && c != '-') {
+            return 0;
+        }
+    }
+
+    if (at_count != 1 || at_pos <= 0 || at_pos >= len - 3) {
+        return 0;
+    }
+
+    int dot_after_at = 0;
+    for (int i = at_pos + 1; i < len; i++) {
+        if (email[i] == '.') {
+            if (i == at_pos + 1 || i == len - 1) return 0;
+            dot_after_at = 1;
+        }
+    }
+
+    return dot_after_at;
+}
+
+int main() {
+    char email[100];
+
+    printf("Enter email: ");
+    scanf("%99s", email);
+
+    if (isValidEmail(email)) {
+        printf("Valid email address.\n");
+    } else {
+        printf("Invalid email address.\n");
+    }
+
+    return 0;
+}
+
+
